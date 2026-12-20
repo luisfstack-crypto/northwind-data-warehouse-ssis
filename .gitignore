@@ -28,3 +28,11 @@ desktop.ini
 # SSIS temporales
 *.dtproj.user
 *.ispac
+
+# Local connection settings and SQL Server backups
+*.conmgr.user
+*.dtsx.user
+*.mdf
+*.ldf
+*.bacpac
+.env

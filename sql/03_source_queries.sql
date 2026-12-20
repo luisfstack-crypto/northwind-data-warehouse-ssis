@@ -1,48 +1,43 @@
-/* Consulta para DFT Products */
+-- Standalone reference queries matching Package.dtsx; use after Time is populated for Orders.
+USE Northwind;
+GO
+/* Source query for DFT Products */
 
 SELECT 
     p.ProductID,
     p.ProductName,
     c.CategoryName AS Category
-FROM Products p
-INNER JOIN Categories c
+FROM dbo.Products p
+INNER JOIN dbo.Categories c
     ON p.CategoryID = c.CategoryID;
 
-
-
-/* Consulta para DFT Customers */
+/* Source query for DFT Customers */
 
 SELECT
     CustomerID,
     CompanyName,
     City,
     Country
-FROM Customers;
+FROM dbo.Customers;
 
-
-
-/* Consulta para DFT Employees */
+/* Source query for DFT Employees */
 
 SELECT
     EmployeeID,
     FirstName,
     LastName,
     ReportsTo AS Reports
-FROM Employees;
+FROM dbo.Employees;
 
-
-
-/* Consulta para DFT Suppliers */
+/* Source query for DFT Suppliers */
 
 SELECT
     SupplierID,
     CompanyName,
     Country
-FROM Suppliers;
+FROM dbo.Suppliers;
 
-
-
-/* Consulta para DFT Time */
+/* Source query for DFT Time */
 
 SELECT DISTINCT
     CAST(o.OrderDate AS DATE) AS [Date],
@@ -52,9 +47,7 @@ SELECT DISTINCT
 FROM Northwind.dbo.Orders o
 WHERE o.OrderDate IS NOT NULL;
 
-
-
-/* Consulta para DFT Orders */
+/* Source query for DFT Orders */
 
 SELECT
     od.ProductID,

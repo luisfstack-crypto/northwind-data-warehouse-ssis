@@ -1,0 +1,13 @@
+-- OPTIONAL design proposal only. Do not run against the current package.
+-- Requires rebuild/reload and refreshed SSIS source and destination mappings.
+-- Existing fact rows cannot be reliably backfilled with source identifiers.
+-- On a separate empty development warehouse, after updating SSIS:
+-- ALTER TABLE dbo.Orders ADD OrderID INT NOT NULL, Discount DECIMAL(9,6) NOT NULL;
+-- ALTER TABLE dbo.Orders ALTER COLUMN Price DECIMAL(19,4) NOT NULL;
+-- ALTER TABLE dbo.Orders ADD CONSTRAINT PK_Orders PRIMARY KEY (OrderID, ProductID);
+-- ALTER TABLE dbo.Orders ADD CONSTRAINT CK_Orders_Discount CHECK (Discount BETWEEN 0 AND 1);
+-- Add od.OrderID and od.Discount to the actual source SELECT, explicitly cast
+-- UnitPrice and Discount to matching decimal precision, refresh metadata,
+-- remap destination columns and test a full reload in isolation.
+-- Net sales = Price * Amount * (1 - Discount); specify business rounding.
+-- A surrogate key alone would not prevent duplicates of source order lines.
